@@ -8,7 +8,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pomodoro}
       TZ: UTC
     ports:
-      # 5433 on the host to avoid clashing with the other Postgres container on 5432.
       - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pomodoro-pgdata:/var/lib/postgresql/data

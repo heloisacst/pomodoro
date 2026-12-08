@@ -2,7 +2,6 @@ spring:
   application:
     name: pomodoro
   config:
-    # Loads ../.env (repo root) when running from backend/; values there override the defaults below.
     import: optional:file:../.env[.properties]
   datasource:
     url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5433}/${POSTGRES_DB:pomodoro}
@@ -22,3 +21,6 @@ spring:
 
 app:
   zone: America/Sao_Paulo
+  fixed-user-id: 1
+  cors:
+    allowed-origins: http://localhost:5173
