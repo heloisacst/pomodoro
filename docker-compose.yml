@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: pomodoro-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-pomodoro}
+      POSTGRES_USER: ${POSTGRES_USER:-pomodoro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pomodoro}
+      TZ: UTC
+    ports:
+      # 5433 on the host to avoid clashing with the other Postgres container on 5432.
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pomodoro-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pomodoro-pgdata:

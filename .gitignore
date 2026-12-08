@@ -1,0 +1,20 @@
+.env
+
+# Backend
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+node_modules/
+dist/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+CLAUDE.md
+docs/
+.env.example

@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: pomodoro
+  config:
+    # Loads ../.env (repo root) when running from backend/; values there override the defaults below.
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5433}/${POSTGRES_DB:pomodoro}
+    username: ${POSTGRES_USER:pomodoro}
+    password: ${POSTGRES_PASSWORD:pomodoro}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  zone: America/Sao_Paulo
